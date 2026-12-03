@@ -1,0 +1,33 @@
+# Lingkungan & Kredensial Rahasia
+.env
+*.env.local
+backend_presensi_viffx/.env
+
+# Dependensi & Cache Backend (Node.js & Python)
+backend_presensi_viffx/node_modules/
+**/__pycache__/
+*.pyc
+
+# Hasil Unggahan Foto (pertahankan struktur folder melalui .gitkeep)
+backend_presensi_viffx/uploads/**
+!backend_presensi_viffx/uploads/**/
+!backend_presensi_viffx/uploads/**/.gitkeep
+
+# Hasil Build & Cache Flutter
+mobile_presensi_viffx/build/
+mobile_presensi_viffx/.dart_tool/
+mobile_presensi_viffx/.flutter-plugins
+mobile_presensi_viffx/.flutter-plugins-dependencies
+mobile_presensi_viffx/android/local.properties
+*.apk
+*.aab
+*.jks
+key.properties
+
+# Konfigurasi IDE, Sistem Operasi, & Arsip Sementara
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.zip

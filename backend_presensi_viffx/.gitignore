@@ -1,0 +1,15 @@
+# Dependensi Node
+node_modules/
+npm-debug.log*
+
+# File Konfigurasi Rahasia Lingkungan
+.env
+.env.local
+
+# File Upload Pengguna (Kamera & Surat)
+uploads/presensi/*
+!uploads/presensi/.gitkeep
+uploads/surat_izin/*
+!uploads/surat_izin/.gitkeep
+uploads/wajah/*
+!uploads/wajah/.gitkeep
