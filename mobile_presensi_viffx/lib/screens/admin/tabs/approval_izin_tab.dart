@@ -584,51 +584,56 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          '$totalPending',
-                          style: TextStyle(
-                            fontSize: 38,
-                            height: 1.0,
-                            fontWeight: FontWeight.w800,
-                            color: context.isDark
-                                ? Colors.white
-                                : const Color(0xFF001E6C),
+                    Expanded(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            '$totalPending',
+                            style: TextStyle(
+                              fontSize: 38,
+                              height: 1.0,
+                              fontWeight: FontWeight.w800,
+                              color: context.isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001E6C),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 2),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'menunggu keputusan',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: context.isDark
-                                      ? Colors.white
-                                      : const Color(0xFF001E6C),
-                                  height: 1.1,
-                                ),
+                          const SizedBox(width: 10),
+                          Flexible(
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 2),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'menunggu keputusan',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                      color: context.isDark
+                                          ? Colors.white
+                                          : const Color(0xFF001E6C),
+                                      height: 1.1,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'dari $totalDasar pengajuan',
+                                    style: const TextStyle(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF64748B),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                'dari $totalDasar pengajuan',
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF64748B),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -703,25 +708,30 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                 ),
                 const SizedBox(height: 10),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildLegendBullet(
-                      'Menunggu',
-                      totalPending,
-                      const Color(0xFFE8630A),
-                    ),
-                    _buildLegendBullet(
-                      'Disetujui',
-                      totalDisetujui,
-                      const Color(0xFF10B981),
-                    ),
-                    _buildLegendBullet(
-                      'Ditolak',
-                      totalDitolak,
-                      const Color(0xFFEF4444),
-                    ),
-                  ],
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    alignment: WrapAlignment.spaceBetween,
+                    children: [
+                      _buildLegendBullet(
+                        'Menunggu',
+                        totalPending,
+                        const Color(0xFFE8630A),
+                      ),
+                      _buildLegendBullet(
+                        'Disetujui',
+                        totalDisetujui,
+                        const Color(0xFF10B981),
+                      ),
+                      _buildLegendBullet(
+                        'Ditolak',
+                        totalDitolak,
+                        const Color(0xFFEF4444),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -985,7 +995,10 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                           onTap: () => setState(() => _izinStatus = f),
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
                               color: on
                                   ? const Color(0xFF001E6C)
@@ -1018,14 +1031,18 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
-                                  f,
-                                  style: TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: on
-                                        ? Colors.white
-                                        : const Color(0xFF475569),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    f,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: on
+                                          ? Colors.white
+                                          : const Color(0xFF475569),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -1489,7 +1506,10 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -1516,7 +1536,6 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

@@ -161,106 +161,114 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Row(
-                          children: [
-                            Icon(Icons.face_rounded, size: 18, color: Color(0xFF035397)),
-                            SizedBox(width: 8),
-                            Text(
-                              'Wajah Biometrik',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF64748B),
-                              ),
-                            ),
-                          ],
-                        ),
-                        if (sudahBiometrik)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFDCFCE7),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: const Color(0xFF86EFAC)),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 13),
-                                SizedBox(width: 4),
-                                Text(
-                                  'Terdaftar',
-                                  style: TextStyle(
-                                    color: Color(0xFF16A34A),
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )
-                        else
-                          Row(
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF5EE),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: const Color(0xFFE8630A).withValues(alpha: 0.3)),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.shield_outlined, color: Color(0xFFE8630A), size: 12),
-                                    SizedBox(width: 3),
-                                    Text(
-                                      'Belum Terdaftar',
-                                      style: TextStyle(
-                                        color: Color(0xFFE8630A),
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                  ],
+                              Icon(Icons.face_rounded, size: 18, color: Color(0xFF035397)),
+                              SizedBox(width: 8),
+                              Text(
+                                'Wajah Biometrik',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF64748B),
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  widget.onBukaBiometrik?.call();
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            ],
+                          ),
+                          if (sudahBiometrik)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFDCFCE7),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: const Color(0xFF86EFAC)),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 13),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Terdaftar',
+                                    style: TextStyle(
+                                      color: Color(0xFF16A34A),
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF001E6C),
-                                    borderRadius: BorderRadius.circular(8),
+                                    color: const Color(0xFFFFF5EE),
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(color: const Color(0xFFE8630A).withValues(alpha: 0.3)),
                                   ),
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.camera_front_rounded, color: Color(0xFFFCD900), size: 13),
-                                      SizedBox(width: 4),
+                                      Icon(Icons.shield_outlined, color: Color(0xFFE8630A), size: 12),
+                                      SizedBox(width: 3),
                                       Text(
-                                        'Daftar',
+                                        'Belum Terdaftar',
                                         style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10.5,
+                                          color: Color(0xFFE8630A),
+                                          fontSize: 10,
                                           fontWeight: FontWeight.w800,
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                      ],
+                                GestureDetector(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onBukaBiometrik?.call();
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF001E6C),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.camera_front_rounded, color: Color(0xFFFCD900), size: 13),
+                                        SizedBox(width: 4),
+                                        Text(
+                                          'Daftar',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                     if (sudahBiometrik) ...[
                       const SizedBox(height: 6),

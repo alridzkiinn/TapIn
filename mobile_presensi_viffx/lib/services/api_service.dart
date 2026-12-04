@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String customServerUrl = 'http://192.168.137.246:5000';
+  static const String customServerUrl = 'http://192.168.1.9:5000';
 
-  static const String defaultIp = '192.168.137.246';
+  static const String defaultIp = '192.168.1.9';
   static const int serverPort = 5000;
 
   static const String _envServerUrl = String.fromEnvironment('API_URL');

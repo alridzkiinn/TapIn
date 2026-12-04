@@ -23,6 +23,17 @@ class PresensiViffxApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: mode,
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: MediaQuery.textScalerOf(context).clamp(
+                  minScaleFactor: 0.85,
+                  maxScaleFactor: 1.08,
+                ),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           home: IntroScreen.perluTampil ? const IntroScreen() : const LoginScreen(),
         );
       },

@@ -606,16 +606,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 ],
               ),
               const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 9.5,
-                  letterSpacing: -0.2,
-                  fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
-                  color: color,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    letterSpacing: -0.2,
+                    fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
+                    color: color,
+                  ),
                 ),
               ),
               const SizedBox(height: 2),

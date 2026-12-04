@@ -236,81 +236,89 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
             (_filterMonitoring == 'Belum Presensi' && filterKey == 'Belum') ||
             (_filterMonitoring == 'Belum' && filterKey == 'Belum Presensi'));
 
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          if (isWeekend) {
-            showWeekendDialog(context);
-            return;
-          }
-          setState(() {
-            _filterMonitoring = isActive ? 'Semua' : filterKey;
-          });
-        },
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(13),
-          decoration: BoxDecoration(
+    return InkWell(
+      onTap: () {
+        if (isWeekend) {
+          showWeekendDialog(context);
+          return;
+        }
+        setState(() {
+          _filterMonitoring = isActive ? 'Semua' : filterKey;
+        });
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(
+          color: isActive
+              ? const Color(0xFFF0F6FC)
+              : (context.isDark ? const Color(0xFF1E293B) : Colors.white),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
             color: isActive
-                ? const Color(0xFFF0F6FC)
-                : (context.isDark ? const Color(0xFF1E293B) : Colors.white),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isActive
-                  ? const Color(0xFF001E6C)
-                  : (context.isDark
-                      ? const Color(0xFF334155)
-                      : const Color(0xFFE2E8F0)),
-              width: isActive ? 2 : 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-            ],
+                ? const Color(0xFF001E6C)
+                : (context.isDark
+                    ? const Color(0xFF334155)
+                    : const Color(0xFFE2E8F0)),
+            width: isActive ? 2 : 1,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: iconBg,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: AppIcon(iconName, size: 18, color: iconColor),
-                    ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.03),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: iconBg,
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  Text(
-                    '$count',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      color: iconColor,
-                    ),
+                  child: Center(
+                    child: AppIcon(iconName, size: 18, color: iconColor),
                   ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: context.isDark
-                      ? Colors.white
-                      : const Color(0xFF001E6C),
                 ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$count',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: iconColor,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: context.isDark
+                    ? Colors.white
+                    : const Color(0xFF001E6C),
               ),
-              const SizedBox(height: 2),
-              Text(
+            ),
+            const SizedBox(height: 2),
+            Flexible(
+              child: Text(
                 subtitle,
                 style: const TextStyle(
                   fontSize: 10,
@@ -318,8 +326,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                   color: Color(0xFF64748B),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -1825,46 +1833,51 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              hariIniStr,
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF64748B),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                hariIniStr,
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF64748B),
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 2),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.baseline,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Text(
-                                  liveClockStr,
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w800,
-                                    color: context.isDark
-                                        ? Colors.white
-                                        : const Color(0xFF001E6C),
-                                    letterSpacing: -0.5,
+                              const SizedBox(height: 2),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.baseline,
+                                textBaseline: TextBaseline.alphabetic,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      liveClockStr,
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w800,
+                                        color: context.isDark
+                                            ? Colors.white
+                                            : const Color(0xFF001E6C),
+                                        letterSpacing: -0.5,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 4),
-                                const Text(
-                                  'WIB',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF64748B),
+                                  const SizedBox(width: 4),
+                                  const Text(
+                                    'WIB',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF64748B),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -1916,90 +1929,99 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                     const Divider(height: 1, color: Color(0xFFE2E8F0)),
                     const SizedBox(height: 12),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFCD900)
-                                .withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFFCD900)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const AppIcon(
-                                'clock',
-                                size: 12,
-                                color: Color(0xFF001E6C),
-                              ),
-                              const SizedBox(width: 5),
-                              Text(
-                                'SOP: $sopMasuk - $sopPulang WIB',
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w800,
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFCD900)
+                                  .withValues(alpha: 0.25),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0xFFFCD900)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const AppIcon(
+                                  'clock',
+                                  size: 12,
                                   color: Color(0xFF001E6C),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0F6FC),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: const Color(0xFF035397)
-                                  .withValues(alpha: 0.25),
+                                const SizedBox(width: 5),
+                                Text(
+                                  'SOP: $sopMasuk - $sopPulang WIB',
+                                  style: const TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xFF001E6C),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const AppIcon(
-                                'users',
-                                size: 12,
-                                color: Color(0xFF035397),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF0F6FC),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: const Color(0xFF035397)
+                                    .withValues(alpha: 0.25),
                               ),
-                              const SizedBox(width: 5),
-                              Text(
-                                '$totalKaryawan Karyawan',
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w800,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const AppIcon(
+                                  'users',
+                                  size: 12,
                                   color: Color(0xFF035397),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 5),
+                                Text(
+                                  '$totalKaryawan Karyawan',
+                                  style: const TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xFF035397),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 14),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Kehadiran Hari Ini',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: context.isDark
-                                ? Colors.white
-                                : const Color(0xFF001E6C),
+                        Flexible(
+                          child: Text(
+                            'Kehadiran Hari Ini',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                              color: context.isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001E6C),
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
                         Text(
                           apakahHariKerja
                               ? '$hadirCount/$totalKaryawan Hadir • ${totalKaryawan > 0 ? (hadirCount * 100 / totalKaryawan).round() : 0}%'
@@ -2053,22 +2075,27 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                     ),
                     if (apakahHariKerja) ...[
                       const SizedBox(height: 7),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildLegendItem(
-                            const Color(0xFF035397),
-                            'Tepat Waktu ($tepatWaktuCount)',
-                          ),
-                          _buildLegendItem(
-                            const Color(0xFFFCD900),
-                            'Terlambat ($terlambatCount)',
-                          ),
-                          _buildLegendItem(
-                            const Color(0xFFCBD5E1),
-                            'Belum Presensi ($belumCount)',
-                          ),
-                        ],
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          alignment: WrapAlignment.spaceBetween,
+                          children: [
+                            _buildLegendItem(
+                              const Color(0xFF035397),
+                              'Tepat Waktu ($tepatWaktuCount)',
+                            ),
+                            _buildLegendItem(
+                              const Color(0xFFFCD900),
+                              'Terlambat ($terlambatCount)',
+                            ),
+                            _buildLegendItem(
+                              const Color(0xFFCBD5E1),
+                              'Belum Presensi ($belumCount)',
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ],
@@ -2181,30 +2208,33 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Ringkasan Hari Ini',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w800,
-                            color: context.isDark
-                                ? Colors.white
-                                : const Color(0xFF001E6C),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Ringkasan Hari Ini',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: context.isDark
+                                  ? Colors.white
+                                  : const Color(0xFF001E6C),
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        const Text(
-                          'Ketuk kartu untuk menyaring daftar monitoring',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF64748B),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Ketuk kartu untuk menyaring daftar monitoring',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     InkWell(
                       onTap: () => setState(
                         () => _kpiSectionExpanded = !_kpiSectionExpanded,
@@ -2212,7 +2242,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                       borderRadius: BorderRadius.circular(20),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
+                          horizontal: 8,
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
@@ -2231,7 +2261,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                                 color: Color(0xFF035397),
                               ),
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 3),
                             AppIcon(
                               _kpiSectionExpanded
                                   ? 'chevron-up'
@@ -2247,82 +2277,96 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                 ),
                 if (_kpiSectionExpanded) ...[
                   const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      _buildKpiCardItem(
-                        title: 'Presensi Hari Ini',
-                        subtitle: 'Sudah scan masuk',
-                        count: apakahHariKerja ? hadirCount : 0,
-                        iconName: 'check-circle',
-                        iconColor: const Color(0xFF047857),
-                        iconBg: const Color(0xFFECFDF5),
-                        filterKey: 'Hadir',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                      const SizedBox(width: 10),
-                      _buildKpiCardItem(
-                        title: 'Belum Presensi',
-                        subtitle: 'Belum check-in',
-                        count: apakahHariKerja ? belumCount : 0,
-                        iconName: 'user-x',
-                        iconColor: const Color(0xFFE11D48),
-                        iconBg: const Color(0xFFFFF1F2),
-                        filterKey: 'Belum',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      _buildKpiCardItem(
-                        title: 'Terlambat',
-                        subtitle: 'Lewat jam masuk SOP',
-                        count: apakahHariKerja ? terlambatCount : 0,
-                        iconName: 'clock',
-                        iconColor: const Color(0xFFB45309),
-                        iconBg: const Color(0xFFFEF3C7),
-                        filterKey: 'Terlambat',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                      const SizedBox(width: 10),
-                      _buildKpiCardItem(
-                        title: 'Pulang Cepat',
-                        subtitle: 'Sebelum jam pulang SOP',
-                        count: apakahHariKerja ? pulangCepatCount : 0,
-                        iconName: 'log-out',
-                        iconColor: const Color(0xFFE8630A),
-                        iconBg: const Color(0xFFFFF5EE),
-                        filterKey: 'PulangCepat',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      _buildKpiCardItem(
-                        title: 'Izin / Sakit',
-                        subtitle: 'Tidak masuk dengan izin',
-                        count: apakahHariKerja ? izinSakitCount : 0,
-                        iconName: 'clipboard-x',
-                        iconColor: Colors.blue.shade700,
-                        iconBg: const Color(0xFFEFF6FF),
-                        filterKey: 'IzinSakit',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                      const SizedBox(width: 10),
-                      _buildKpiCardItem(
-                        title: 'Lembur',
-                        subtitle: 'Melewati ≥1 jam pulang',
-                        count: apakahHariKerja ? lemburCount : 0,
-                        iconName: 'moon',
-                        iconColor: Colors.purple.shade700,
-                        iconBg: const Color(0xFFF5F3FF),
-                        filterKey: 'Lembur',
-                        isWeekend: !apakahHariKerja,
-                      ),
-                    ],
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final double screenWidth = MediaQuery.sizeOf(context).width;
+                      final bool isNarrow = screenWidth < 390;
+                      final bool isWide = constraints.maxWidth >= 700;
+                      final int crossAxisCount = isWide ? 3 : 2;
+                      final double cardWidth =
+                          (constraints.maxWidth - (crossAxisCount - 1) * 10) /
+                              crossAxisCount;
+                      final double aspectRatio = isNarrow
+                          ? 1.05
+                          : (isWide ? (cardWidth / 140) : 1.25);
+
+                      final kpiCards = [
+                        _buildKpiCardItem(
+                          title: 'Presensi Hari Ini',
+                          subtitle: 'Sudah scan masuk',
+                          count: apakahHariKerja ? hadirCount : 0,
+                          iconName: 'check-circle',
+                          iconColor: const Color(0xFF047857),
+                          iconBg: const Color(0xFFECFDF5),
+                          filterKey: 'Hadir',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                        _buildKpiCardItem(
+                          title: 'Belum Presensi',
+                          subtitle: 'Belum check-in',
+                          count: apakahHariKerja ? belumCount : 0,
+                          iconName: 'user-x',
+                          iconColor: const Color(0xFFE11D48),
+                          iconBg: const Color(0xFFFFF1F2),
+                          filterKey: 'Belum',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                        _buildKpiCardItem(
+                          title: 'Terlambat',
+                          subtitle: 'Lewat jam masuk SOP',
+                          count: apakahHariKerja ? terlambatCount : 0,
+                          iconName: 'clock',
+                          iconColor: const Color(0xFFB45309),
+                          iconBg: const Color(0xFFFEF3C7),
+                          filterKey: 'Terlambat',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                        _buildKpiCardItem(
+                          title: 'Pulang Cepat',
+                          subtitle: 'Sebelum jam pulang SOP',
+                          count: apakahHariKerja ? pulangCepatCount : 0,
+                          iconName: 'log-out',
+                          iconColor: const Color(0xFFE8630A),
+                          iconBg: const Color(0xFFFFF5EE),
+                          filterKey: 'PulangCepat',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                        _buildKpiCardItem(
+                          title: 'Izin / Sakit',
+                          subtitle: 'Tidak masuk dengan izin',
+                          count: apakahHariKerja ? izinSakitCount : 0,
+                          iconName: 'clipboard-x',
+                          iconColor: Colors.blue.shade700,
+                          iconBg: const Color(0xFFEFF6FF),
+                          filterKey: 'IzinSakit',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                        _buildKpiCardItem(
+                          title: 'Lembur',
+                          subtitle: 'Melewati ≥1 jam pulang',
+                          count: apakahHariKerja ? lemburCount : 0,
+                          iconName: 'moon',
+                          iconColor: Colors.purple.shade700,
+                          iconBg: const Color(0xFFF5F3FF),
+                          filterKey: 'Lembur',
+                          isWeekend: !apakahHariKerja,
+                        ),
+                      ];
+
+                      return GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemCount: kpiCards.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: crossAxisCount,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          childAspectRatio: aspectRatio,
+                        ),
+                        itemBuilder: (context, index) => kpiCards[index],
+                      );
+                    },
                   ),
                 ] else ...[
                   const SizedBox(height: 8),
@@ -2405,43 +2449,50 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Text(
-                          _filterMonitoring == 'Semua'
-                              ? 'Monitoring Presensi Masuk & Pulang'
-                              : 'Monitoring: ${_getLabelMonitoringFilter(_filterMonitoring)}',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: context.isDark
-                                ? Colors.white
-                                : const Color(0xFF001E6C),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF001E6C)
-                                .withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            '(${filteredMonitoringItems.length})',
-                            style: const TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF001E6C),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              _filterMonitoring == 'Semua'
+                                  ? 'Monitoring Presensi Masuk & Pulang'
+                                  : 'Monitoring: ${_getLabelMonitoringFilter(_filterMonitoring)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: context.isDark
+                                    ? Colors.white
+                                    : const Color(0xFF001E6C),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF001E6C)
+                                  .withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              '(${filteredMonitoringItems.length})',
+                              style: const TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF001E6C),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    if (hasActiveFilter)
+                    if (hasActiveFilter) ...[
+                      const SizedBox(width: 8),
                       InkWell(
                         onTap: () {
                           setState(() {
@@ -2481,6 +2532,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           ),
                         ),
                       ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 12),
