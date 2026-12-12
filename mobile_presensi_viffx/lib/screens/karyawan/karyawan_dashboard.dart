@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../services/api_service.dart';
+import '../../services/reminder_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/app_icon.dart';
 import '../../widgets/success_toast.dart';
 import '../login_screen.dart';
 import 'daftar_wajah_biometrik_page.dart';
 import 'dialogs/kelola_profil_dialog.dart';
+import 'dialogs/pengaturan_sheet.dart';
 import 'dialogs/ubah_password_dialog.dart';
 import 'karyawan_helpers.dart';
 import 'tabs/pengajuan_izin_tab.dart';
@@ -97,6 +100,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
         _izinList =
             semuaIzin.where((i) => i['id_Karyawan'] == idKaryawan).toList();
       });
+
+      await ReminderService.instance.syncSavedReminder(
+        idKaryawan: idKaryawan,
+        jamMasukKantor: _jamMasukKantor,
+      );
     } catch (e) {
       if (kDebugMode) {
         debugPrint('Gagal memuat data dashboard karyawan: $e');
@@ -187,6 +195,14 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
     );
   }
 
+  Future<void> _bukaPengaturanSheet() async {
+    await showPengaturanSheet(
+      context,
+      idKaryawan: _profilKaryawan['id_Karyawan'],
+      jamMasukKantor: _jamMasukKantor,
+    );
+  }
+
   Widget _buildProfilTab() {
     final isDark = context.isDark;
     final cardBg = isDark ? const Color(0xFF1E293B) : Colors.white;
@@ -261,9 +277,17 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                             ? Image.network(
                                 fotoProfilUrl,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) => const Icon(Icons.person, color: Colors.white, size: 30),
+                                errorBuilder: (_, _, _) => const AppIcon.duotone(
+                                  SolarIconsBoldDuotone.userCircle,
+                                  color: Colors.white,
+                                  size: 30,
+                                ),
                               )
-                            : const Icon(Icons.person, color: Colors.white, size: 30),
+                            : const AppIcon.duotone(
+                                SolarIconsBoldDuotone.userCircle,
+                                color: Colors.white,
+                                size: 30,
+                              ),
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -289,7 +313,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                     color: const Color(0xFF035397).withValues(alpha: 0.10),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
-                                  child: const Icon(Icons.edit_rounded, color: Color(0xFF035397), size: 13),
+                                  child: AppIcon.duotone(
+                                    SolarIconsBoldDuotone.pen2,
+                                    color: context.fg(const Color(0xFF035397)),
+                                    size: 13,
+                                  ),
                                 ),
                               ),
                             ],
@@ -359,7 +387,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                         color: const Color(0xFF035397).withValues(alpha: 0.10),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
-                                      child: const Icon(Icons.edit_rounded, color: Color(0xFF035397), size: 12),
+                                      child: AppIcon.duotone(
+                                        SolarIconsBoldDuotone.pen2,
+                                        color: context.fg(const Color(0xFF035397)),
+                                        size: 12,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -394,7 +426,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                         color: const Color(0xFF035397).withValues(alpha: 0.10),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
-                                      child: const Icon(Icons.edit_rounded, color: Color(0xFF035397), size: 12),
+                                      child: AppIcon.duotone(
+                                        SolarIconsBoldDuotone.pen2,
+                                        color: context.fg(const Color(0xFF035397)),
+                                        size: 12,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -428,7 +464,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                       child: const Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 13),
+                                          AppIcon.duotone(
+                                            SolarIconsBoldDuotone.checkCircle,
+                                            color: Color(0xFF16A34A),
+                                            size: 13,
+                                          ),
                                           SizedBox(width: 4),
                                           Text(
                                             'Terdaftar',
@@ -457,7 +497,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                           child: const Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
-                                              Icon(Icons.shield_outlined, color: Color(0xFFE8630A), size: 12),
+                                              AppIcon.duotone(
+                                                SolarIconsBoldDuotone.shieldCross,
+                                                color: Color(0xFFE8630A),
+                                                size: 12,
+                                              ),
                                               SizedBox(width: 3),
                                               Text(
                                                 'Belum Terdaftar',
@@ -488,7 +532,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                                             child: const Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Icon(Icons.camera_front_rounded, color: Color(0xFFFCD900), size: 13),
+                                                AppIcon.duotone(
+                                                  SolarIconsBoldDuotone.faceScanSquare,
+                                                  color: Color(0xFFFCD900),
+                                                  size: 13,
+                                                ),
                                                 SizedBox(width: 4),
                                                 Text(
                                                   'Daftar',
@@ -543,7 +591,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                           color: const Color(0xFF035397).withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.lock_reset_rounded, color: Color(0xFF035397), size: 20),
+                        child: const AppIcon.duotone(
+                          SolarIconsBoldDuotone.keySquare,
+                          color: Color(0xFFE8630A),
+                          size: 20,
+                        ),
                       ),
                       title: Text(
                         'Ubah Password Akun',
@@ -553,7 +605,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                         'Perbarui kata sandi secara berkala',
                         style: TextStyle(color: Color(0xFF64748B), fontSize: 11),
                       ),
-                      trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF64748B)),
+                      trailing: const AppIcon.duotone(
+                        SolarIconsBoldDuotone.altArrowRight,
+                        color: Color(0xFF64748B),
+                        size: 18,
+                      ),
                       onTap: _showUbahPasswordDialog,
                     ),
                   ),
@@ -592,7 +648,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.logout_rounded, size: 18),
+                      icon: const AppIcon.duotone(
+                        SolarIconsBoldDuotone.logout2,
+                        color: Color(0xFFDC2626),
+                        size: 18,
+                      ),
                       label: const Text('KELUAR DARI AKUN', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                     ),
                   ),
@@ -639,6 +699,7 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
         onRefreshData: _loadData,
         onNavigateTab: _navigateToTab,
         onBukaMenuProfil: () => setState(() => _selectedIndex = 3),
+        onBukaPengaturan: _bukaPengaturanSheet,
       ),
       PengajuanIzinTab(
         key: _izinTabKey,
@@ -689,8 +750,8 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildNavItem(0, Icons.home_rounded, 'Beranda'),
-                        _buildNavItem(1, Icons.assignment_outlined, 'Ajukan Izin'),
+                        _buildNavItem(0, SolarIconsBoldDuotone.home2, 'Beranda'),
+                        _buildNavItem(1, SolarIconsBoldDuotone.documentText, 'Ajukan Izin'),
                       ],
                     ),
                   ),
@@ -699,8 +760,8 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildNavItem(2, Icons.history_rounded, 'Riwayat'),
-                        _buildNavItem(3, Icons.person_rounded, 'Profil'),
+                        _buildNavItem(2, SolarIconsBoldDuotone.history, 'Riwayat'),
+                        _buildNavItem(3, SolarIconsBoldDuotone.user, 'Profil'),
                       ],
                     ),
                   ),
@@ -712,13 +773,31 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
               child: GestureDetector(
                 onTap: _onCenterCameraTapped,
                 behavior: HitTestBehavior.opaque,
-                child: const SizedBox(
+                child: Container(
                   width: 50,
                   height: 50,
-                  child: Center(
-                    child: CustomPaint(
-                      size: Size(44, 44),
-                      painter: _WebcamIconPainter(),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFFE8630A),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFE8630A).withValues(alpha: 0.45),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: const Center(
+                    child: AppIcon.duotone(
+                      SolarIconsBoldDuotone.faceScanCircle,
+                      size: 24,
+                      color: Colors.white,
+                      secondaryColor: Color(0xFFFCD900),
+                      fillOpacity: 0.42,
                     ),
                   ),
                 ),
@@ -730,11 +809,11 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
     );
   }
 
-  Widget _buildNavItem(int index, IconData icon, String label) {
+  Widget _buildNavItem(int index, SolarIconData icon, String label) {
     final isSelected = _selectedIndex == index;
     final Color itemColor = isSelected
         ? const Color(0xFFE8630A)
-        : const Color(0xFFE8630A).withValues(alpha: 0.38);
+        : const Color(0xFFE8630A).withValues(alpha: 0.45);
 
     return GestureDetector(
       onTap: () => setState(() => _selectedIndex = index),
@@ -744,7 +823,7 @@ class _KaryawanDashboardState extends State<KaryawanDashboard> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            AppIcon.duotone(
               icon,
               size: 22,
               color: itemColor,
@@ -814,54 +893,4 @@ class _FloatingNavbarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FloatingNavbarPainter oldDelegate) => false;
-}
-
-class _WebcamIconPainter extends CustomPainter {
-  const _WebcamIconPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scale = size.width / 64.0;
-    canvas.save();
-    canvas.scale(scale, scale);
-
-    final orangePaint = Paint()
-      ..color = const Color(0xFFE8630A)
-      ..style = PaintingStyle.fill;
-
-    final whitePaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-
-    final bodyRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(11, 8, 42, 36),
-      const Radius.circular(18),
-    );
-    canvas.drawRRect(bodyRRect, orangePaint);
-
-    canvas.drawCircle(const Offset(32, 26), 10.5, whitePaint);
-
-    canvas.drawCircle(const Offset(32, 26), 5.5, orangePaint);
-
-    canvas.drawCircle(const Offset(20, 18.5), 2.2, whitePaint);
-
-    final neckPath = Path()
-      ..moveTo(25, 43)
-      ..lineTo(39, 43)
-      ..lineTo(42, 49)
-      ..lineTo(22, 49)
-      ..close();
-    canvas.drawPath(neckPath, orangePaint);
-
-    final baseRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(16, 48.5, 32, 5.5),
-      const Radius.circular(2.75),
-    );
-    canvas.drawRRect(baseRRect, orangePaint);
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

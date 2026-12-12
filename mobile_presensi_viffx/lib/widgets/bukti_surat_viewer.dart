@@ -200,11 +200,13 @@ class BuktiSuratViewer extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      adaFile ? Icons.attach_file : Icons.attachment,
+                    AppIcon.duotone(
+                      adaFile
+                          ? SolarIconsBoldDuotone.paperclip
+                          : SolarIconsBoldDuotone.paperclip2,
                       size: 16,
                       color: adaFile
-                          ? const Color(0xFF035397)
+                          ? const Color(0xFFE8630A)
                           : const Color(0xFF64748B),
                     ),
                     const SizedBox(width: 6),
@@ -214,7 +216,7 @@ class BuktiSuratViewer extends StatelessWidget {
                         fontSize: 11.5,
                         fontWeight: FontWeight.bold,
                         color: adaFile
-                            ? const Color(0xFF035397)
+                            ? context.fg(const Color(0xFF035397))
                             : const Color(0xFF64748B),
                       ),
                     ),
@@ -224,10 +226,10 @@ class BuktiSuratViewer extends StatelessWidget {
                   AnimatedRotation(
                     turns: isOpen ? 0.5 : 0.0,
                     duration: const Duration(milliseconds: 200),
-                    child: const Icon(
-                      Icons.keyboard_arrow_down,
+                    child: const AppIcon.duotone(
+                      SolarIconsBoldDuotone.altArrowDown,
                       size: 16,
-                      color: Color(0xFF035397),
+                      color: Color(0xFFE8630A),
                     ),
                   ),
               ],
@@ -315,10 +317,14 @@ class BuktiSuratViewer extends StatelessWidget {
                               .withValues(alpha: 0.85),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Icon(Icons.zoom_in, size: 13, color: Colors.white),
+                          children: [
+                            AppIcon.duotone(
+                              SolarIconsBoldDuotone.magnifierZoomIn,
+                              size: 13,
+                              color: Colors.white,
+                            ),
                             SizedBox(width: 4),
                             Text(
                               'Perbesar',

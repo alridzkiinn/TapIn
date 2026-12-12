@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../../../services/api_service.dart';
 import '../../../theme/app_theme.dart';
 import '../../../utils/input_formatters.dart';
+import '../../../widgets/app_icon.dart';
 import '../../../widgets/success_toast.dart';
 import 'ubah_password_dialog.dart';
 
@@ -75,10 +76,14 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: const Color(0xFF001E6C).withValues(alpha: 0.1),
+              color: const Color(0xFFE8630A).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.person_rounded, color: Color(0xFF001E6C), size: 22),
+            child: const AppIcon.duotone(
+              SolarIconsBoldDuotone.userCircle,
+              color: Color(0xFFE8630A),
+              size: 22,
+            ),
           ),
           const SizedBox(width: 10),
           const Expanded(
@@ -99,7 +104,7 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
               _buildEditableRow(
                 label: 'Nama Lengkap',
                 value: (_localProfil['nama'] ?? '-').toString(),
-                icon: Icons.person_outline_rounded,
+                icon: SolarIconsBoldDuotone.user,
                 cardBg: cardBg,
                 cardBorder: cardBorder,
                 textTitle: textTitle,
@@ -116,7 +121,7 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
               _buildEditableRow(
                 label: 'Email Kantor',
                 value: (_localProfil['email'] ?? '-').toString(),
-                icon: Icons.email_outlined,
+                icon: SolarIconsBoldDuotone.letter,
                 cardBg: cardBg,
                 cardBorder: cardBorder,
                 textTitle: textTitle,
@@ -137,7 +142,7 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                         _localProfil['telepon'] ??
                         '-')
                     .toString(),
-                icon: Icons.phone_outlined,
+                icon: SolarIconsBoldDuotone.phone,
                 cardBg: cardBg,
                 cardBorder: cardBorder,
                 textTitle: textTitle,
@@ -169,12 +174,16 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                         alignment: WrapAlignment.spaceBetween,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          const Row(
+                          Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.face_rounded, size: 18, color: Color(0xFF035397)),
-                              SizedBox(width: 8),
-                              Text(
+                              const AppIcon.duotone(
+                                SolarIconsBoldDuotone.faceScanSquare,
+                                size: 18,
+                                color: Color(0xFFE8630A),
+                              ),
+                              const SizedBox(width: 8),
+                              const Text(
                                 'Wajah Biometrik',
                                 style: TextStyle(
                                   fontSize: 12,
@@ -195,7 +204,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 13),
+                                  AppIcon.duotone(
+                                    SolarIconsBoldDuotone.checkCircle,
+                                    color: Color(0xFF16A34A),
+                                    size: 13,
+                                  ),
                                   SizedBox(width: 4),
                                   Text(
                                     'Terdaftar',
@@ -224,7 +237,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.shield_outlined, color: Color(0xFFE8630A), size: 12),
+                                      AppIcon.duotone(
+                                        SolarIconsBoldDuotone.shieldCross,
+                                        color: Color(0xFFE8630A),
+                                        size: 12,
+                                      ),
                                       SizedBox(width: 3),
                                       Text(
                                         'Belum Terdaftar',
@@ -251,7 +268,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                                     child: const Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(Icons.camera_front_rounded, color: Color(0xFFFCD900), size: 13),
+                                        AppIcon.duotone(
+                                          SolarIconsBoldDuotone.camera,
+                                          color: Color(0xFFFCD900),
+                                          size: 13,
+                                        ),
                                         SizedBox(width: 4),
                                         Text(
                                           'Daftar',
@@ -301,11 +322,15 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: cardBorder),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Icon(Icons.lock_reset_rounded, color: Color(0xFF035397), size: 20),
-                      SizedBox(width: 10),
-                      Expanded(
+                      const AppIcon.duotone(
+                        SolarIconsBoldDuotone.keySquare,
+                        color: Color(0xFFE8630A),
+                        size: 20,
+                      ),
+                      const SizedBox(width: 10),
+                      const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -320,7 +345,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                           ],
                         ),
                       ),
-                      Icon(Icons.chevron_right_rounded, color: Color(0xFF64748B), size: 20),
+                      const AppIcon.duotone(
+                        SolarIconsBoldDuotone.altArrowRight,
+                        color: Color(0xFF64748B),
+                        size: 18,
+                      ),
                     ],
                   ),
                 ),
@@ -341,7 +370,7 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
   Widget _buildEditableRow({
     required String label,
     required String value,
-    required IconData icon,
+    required SolarIconData icon,
     required Color cardBg,
     required Color cardBorder,
     required Color textTitle,
@@ -359,7 +388,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
         children: [
           Row(
             children: [
-              Icon(icon, size: 18, color: const Color(0xFF035397)),
+              AppIcon.duotone(
+                icon,
+                size: 18,
+                color: const Color(0xFFE8630A),
+              ),
               const SizedBox(width: 8),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -389,7 +422,11 @@ class _KelolaProfilDialogState extends State<KelolaProfilDialog> {
                 color: const Color(0xFF035397).withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const Icon(Icons.edit_rounded, color: Color(0xFF035397), size: 13),
+              child: const AppIcon.duotone(
+                SolarIconsBoldDuotone.pen2,
+                color: Color(0xFFE8630A),
+                size: 13,
+              ),
             ),
           ),
         ],
@@ -412,11 +449,15 @@ Future<void> showEditNamaDialog(
       builder: (dialogCtx, setDialogState) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.person_outline_rounded, color: Color(0xFF035397), size: 22),
-              SizedBox(width: 8),
-              Text('Perbarui Nama', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              const AppIcon.duotone(
+                SolarIconsBoldDuotone.user,
+                color: Color(0xFFE8630A),
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              const Text('Perbarui Nama', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             ],
           ),
           content: Column(
@@ -443,7 +484,14 @@ Future<void> showEditNamaDialog(
                   errorText: errorText,
                   counterText: '',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  prefixIcon: const Icon(Icons.person_outline_rounded, color: Color(0xFF035397), size: 18),
+                  prefixIcon: const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: AppIcon.duotone(
+                      SolarIconsBoldDuotone.user,
+                      color: Color(0xFFE8630A),
+                      size: 18,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -537,11 +585,15 @@ Future<void> showEditEmailDialog(
       builder: (dialogCtx, setDialogState) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.email_outlined, color: Color(0xFF035397), size: 22),
-              SizedBox(width: 8),
-              Text('Perbarui Email Kantor', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              const AppIcon.duotone(
+                SolarIconsBoldDuotone.letter,
+                color: Color(0xFFE8630A),
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              const Text('Perbarui Email Kantor', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             ],
           ),
           content: Column(
@@ -574,7 +626,14 @@ Future<void> showEditEmailDialog(
                   errorStyle: const TextStyle(fontSize: 11, height: 1.25),
                   counterText: '',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF035397), size: 18),
+                  prefixIcon: const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: AppIcon.duotone(
+                      SolarIconsBoldDuotone.letter,
+                      color: Color(0xFFE8630A),
+                      size: 18,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -678,11 +737,15 @@ Future<void> showEditTeleponDialog(
       builder: (dialogCtx, setDialogState) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.phone_outlined, color: Color(0xFF035397), size: 22),
-              SizedBox(width: 8),
-              Text('Perbarui No. Telepon', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              const AppIcon.duotone(
+                SolarIconsBoldDuotone.phone,
+                color: Color(0xFFE8630A),
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              const Text('Perbarui No. Telepon', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             ],
           ),
           content: Column(
@@ -714,7 +777,14 @@ Future<void> showEditTeleponDialog(
                   errorStyle: const TextStyle(fontSize: 11, height: 1.25),
                   counterText: '',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  prefixIcon: const Icon(Icons.phone_rounded, size: 18),
+                  prefixIcon: const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: AppIcon.duotone(
+                      SolarIconsBoldDuotone.phone,
+                      color: Color(0xFFE8630A),
+                      size: 18,
+                    ),
+                  ),
                 ),
               ),
             ],

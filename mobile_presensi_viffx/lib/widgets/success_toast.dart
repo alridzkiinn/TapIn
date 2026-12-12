@@ -105,8 +105,8 @@ class FadingSuccessToastState extends State<FadingSuccessToast>
                           color: Color(0xFF16A34A),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
-                          Icons.check_rounded,
+                        child: const AppIcon.duotone(
+                          SolarIconsBoldDuotone.checkCircle,
                           color: Colors.white,
                           size: 18,
                         ),

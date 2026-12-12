@@ -29,6 +29,7 @@ class PresensiTab extends StatefulWidget {
   final Future<void> Function() onRefreshData;
   final void Function(int tabIndex, {int? subTabIzin, String? filterStatusRiwayat}) onNavigateTab;
   final void Function() onBukaMenuProfil;
+  final VoidCallback onBukaPengaturan;
 
   const PresensiTab({
     super.key,
@@ -46,6 +47,7 @@ class PresensiTab extends StatefulWidget {
     required this.onRefreshData,
     required this.onNavigateTab,
     required this.onBukaMenuProfil,
+    required this.onBukaPengaturan,
   });
 
   @override
@@ -134,7 +136,11 @@ class PresensiTabState extends State<PresensiTab> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: Color(0xFFE8630A), size: 26),
+            AppIcon.duotone(
+              SolarIconsBoldDuotone.dangerTriangle,
+              color: Color(0xFFE8630A),
+              size: 26,
+            ),
             SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -190,8 +196,8 @@ class PresensiTabState extends State<PresensiTab> {
                   color: isDark ? const Color(0xFF450A0A) : const Color(0xFFFEE2E2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.access_time_filled_rounded,
+                child: AppIcon.duotone(
+                  SolarIconsBoldDuotone.clockCircle,
                   color: isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),
                   size: 24,
                 ),
@@ -331,8 +337,8 @@ class PresensiTabState extends State<PresensiTab> {
                   color: isDark ? const Color(0xFF450A0A) : const Color(0xFFFEE2E2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.location_off_rounded,
+                child: AppIcon.duotone(
+                  SolarIconsBoldDuotone.mapPoint,
                   color: isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),
                   size: 24,
                 ),
@@ -731,10 +737,10 @@ class PresensiTabState extends State<PresensiTab> {
                       color: isDark ? const Color(0xFF334155) : const Color(0xFFFEF3C7),
                     ),
                     child: Center(
-                      child: Icon(
-                        Icons.check_rounded,
-                        color: isDark ? const Color(0xFFFBBF24) : const Color(0xFF001E6C),
-                        size: 32,
+                      child: AppIcon.duotone(
+                        SolarIconsBoldDuotone.checkCircle,
+                        color: isDark ? const Color(0xFFFCD900) : const Color(0xFF001E6C),
+                        size: 30,
                       ),
                     ),
                   ),
@@ -1002,7 +1008,11 @@ class PresensiTabState extends State<PresensiTab> {
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.info_outline_rounded, size: 15, color: Color(0xFFDC2626)),
+                                const AppIcon.duotone(
+                                  SolarIconsBoldDuotone.infoCircle,
+                                  size: 15,
+                                  color: Color(0xFFDC2626),
+                                ),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
@@ -1032,7 +1042,11 @@ class PresensiTabState extends State<PresensiTab> {
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.error_outline_rounded, size: 16, color: Color(0xFFDC2626)),
+                                const AppIcon.duotone(
+                                  SolarIconsBoldDuotone.dangerCircle,
+                                  size: 16,
+                                  color: Color(0xFFDC2626),
+                                ),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
@@ -1080,10 +1094,11 @@ class PresensiTabState extends State<PresensiTab> {
                           ),
                           onPressed:
                               isDitolak ? null : () => Navigator.pop(ctx, true),
-                          icon: Icon(
+                          icon: AppIcon.duotone(
                             isDitolak
-                                ? Icons.block_rounded
-                                : Icons.check_circle_rounded,
+                                ? SolarIconsBoldDuotone.forbiddenCircle
+                                : SolarIconsBoldDuotone.checkCircle,
+                            color: Colors.white,
                             size: 20,
                           ),
                           label: Text(
@@ -1806,7 +1821,11 @@ class PresensiTabState extends State<PresensiTab> {
         SnackBar(
           content: const Row(
             children: [
-              Icon(Icons.check_circle_outline, color: Colors.white, size: 20),
+              AppIcon.duotone(
+                SolarIconsBoldDuotone.checkCircle,
+                color: Colors.white,
+                size: 20,
+              ),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -1963,7 +1982,11 @@ class PresensiTabState extends State<PresensiTab> {
                       color: const Color(0xFF035397).withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.menu_book_rounded, color: Color(0xFF035397), size: 20),
+                    child: const AppIcon.duotone(
+                      SolarIconsBoldDuotone.bookBookmark,
+                      color: Color(0xFFE8630A),
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1998,13 +2021,15 @@ class PresensiTabState extends State<PresensiTab> {
                 child: Column(
                   children: [
                     _buildRuleRow(
-                      Icons.schedule_rounded,
+                      SolarIconsBoldDuotone.clockCircle,
                       'Jam Kerja Kantor',
                       '${widget.jamMasukKantor} WIB s/d ${widget.jamPulangKantor} WIB (${widget.statusKerjaKantor}).',
                     ),
                     const Divider(height: 20),
                     _buildRuleRow(
-                      _isJabatanWajibKantor ? Icons.location_on_rounded : Icons.location_city_rounded,
+                      _isJabatanWajibKantor
+                          ? SolarIconsBoldDuotone.mapPoint
+                          : SolarIconsBoldDuotone.buildings,
                       'Lokasi Presensi',
                       _isJabatanWajibKantor
                           ? 'Wajib di lokasi kantor PT VIFFX Malang (Maksimal radius ${widget.maksRadiusMeter.round()} meter).'
@@ -2012,7 +2037,7 @@ class PresensiTabState extends State<PresensiTab> {
                     ),
                     const Divider(height: 20),
                     _buildRuleRow(
-                      Icons.warning_amber_rounded,
+                      SolarIconsBoldDuotone.dangerTriangle,
                       'Keterlambatan & Pulang Cepat',
                       _isJabatanWajibKantor
                           ? 'Wajib menyertakan alasan dan memerlukan persetujuan (Approval) dari Admin.'
@@ -2020,7 +2045,7 @@ class PresensiTabState extends State<PresensiTab> {
                     ),
                     const Divider(height: 20),
                     _buildRuleRow(
-                      Icons.more_time_rounded,
+                      SolarIconsBoldDuotone.alarm,
                       'Ketentuan Lembur',
                       'Dihitung jika pulang lebih dari 1 jam setelah jam pulang resmi (> ${timeToSeconds(widget.jamPulangKantor) ~/ 3600 + 1}:00 WIB).',
                     ),
@@ -2048,11 +2073,15 @@ class PresensiTabState extends State<PresensiTab> {
     );
   }
 
-  Widget _buildRuleRow(IconData icon, String title, String desc) {
+  Widget _buildRuleRow(SolarIconData icon, String title, String desc) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF035397)),
+        AppIcon.duotone(
+          icon,
+          size: 18,
+          color: const Color(0xFFE8630A),
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
@@ -2075,7 +2104,7 @@ class PresensiTabState extends State<PresensiTab> {
   }
 
   Widget _buildQuickMenuItem({
-    required IconData icon,
+    required SolarIconData icon,
     required Color iconBg,
     required Color iconColor,
     required String label,
@@ -2101,7 +2130,13 @@ class PresensiTabState extends State<PresensiTab> {
                 color: iconBg,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: iconColor, size: 19),
+              child: Center(
+                child: AppIcon.duotone(
+                  icon,
+                  color: context.fg(iconColor),
+                  size: 19,
+                ),
+              ),
             ),
             const SizedBox(height: 6),
             Text(
@@ -2212,16 +2247,20 @@ class PresensiTabState extends State<PresensiTab> {
                                       ? Image.network(
                                           fotoProfilUrl,
                                           fit: BoxFit.cover,
-                                          errorBuilder: (_, _, _) => const Icon(
-                                            Icons.person_rounded,
-                                            color: Color(0xFF001E6C),
-                                            size: 26,
+                                          errorBuilder: (_, _, _) => const Center(
+                                            child: AppIcon.duotone(
+                                              SolarIconsBoldDuotone.userCircle,
+                                              color: Color(0xFFE8630A),
+                                              size: 26,
+                                            ),
                                           ),
                                         )
-                                      : const Icon(
-                                          Icons.person_rounded,
-                                          color: Color(0xFF001E6C),
-                                          size: 26,
+                                      : const Center(
+                                          child: AppIcon.duotone(
+                                            SolarIconsBoldDuotone.userCircle,
+                                            color: Color(0xFFE8630A),
+                                            size: 26,
+                                          ),
                                         ),
                                 ),
                               ),
@@ -2265,9 +2304,13 @@ class PresensiTabState extends State<PresensiTab> {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Refresh Data',
-                        icon: const Icon(Icons.refresh_rounded, color: Colors.white, size: 22),
-                        onPressed: widget.onRefreshData,
+                        tooltip: 'Pengaturan',
+                        icon: const AppIcon.duotone(
+                          SolarIconsBoldDuotone.settings,
+                          color: Colors.white,
+                          size: 21,
+                        ),
+                        onPressed: widget.onBukaPengaturan,
                       ),
                     ],
                   ),
@@ -2405,10 +2448,13 @@ class PresensiTabState extends State<PresensiTab> {
                                             color: sudahMasuk ? const Color(0xFF035397) : const Color(0xFFE8630A),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
-                                          child: const Icon(
-                                            Icons.face_retouching_natural_rounded,
-                                            color: Colors.white,
-                                            size: 18,
+                                          child: const Center(
+                                            child: AppIcon.duotone(
+                                              SolarIconsBoldDuotone.faceScanSquare,
+                                              color: Colors.white,
+                                              secondaryColor: Color(0xFFFCD900),
+                                              size: 18,
+                                            ),
                                           ),
                                         ),
                                         Container(
@@ -2486,10 +2532,13 @@ class PresensiTabState extends State<PresensiTab> {
                                                 : const Color(0xFF94A3B8),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
-                                          child: const Icon(
-                                            Icons.face_retouching_natural_rounded,
-                                            color: Colors.white,
-                                            size: 18,
+                                          child: const Center(
+                                            child: AppIcon.duotone(
+                                              SolarIconsBoldDuotone.faceScanSquare,
+                                              color: Colors.white,
+                                              secondaryColor: Color(0xFFFCD900),
+                                              size: 18,
+                                            ),
                                           ),
                                         ),
                                         Container(
@@ -2606,44 +2655,44 @@ class PresensiTabState extends State<PresensiTab> {
                       childAspectRatio: 0.95,
                       children: [
                         _buildQuickMenuItem(
-                          icon: Icons.checklist_rounded,
-                          iconBg: const Color(0xFF001E6C).withValues(alpha: 0.10),
-                          iconColor: const Color(0xFF001E6C),
+                          icon: SolarIconsBoldDuotone.calendarMark,
+                          iconBg: const Color(0xFFE8630A).withValues(alpha: 0.12),
+                          iconColor: const Color(0xFFE8630A),
                           label: 'Riwayat Absen',
                           onTap: () => widget.onNavigateTab(2),
                         ),
                         _buildQuickMenuItem(
-                          icon: Icons.post_add_rounded,
-                          iconBg: const Color(0xFFE8630A).withValues(alpha: 0.12),
+                          icon: SolarIconsBoldDuotone.documentAdd,
+                          iconBg: const Color(0xFFFCD900).withValues(alpha: 0.24),
                           iconColor: const Color(0xFFE8630A),
                           label: 'Ajukan Izin',
                           onTap: () => widget.onNavigateTab(1, subTabIzin: 0),
                         ),
                         _buildQuickMenuItem(
-                          icon: Icons.assignment_turned_in_outlined,
-                          iconBg: const Color(0xFF035397).withValues(alpha: 0.12),
-                          iconColor: const Color(0xFF035397),
+                          icon: SolarIconsBoldDuotone.clipboardCheck,
+                          iconBg: const Color(0xFFE8630A).withValues(alpha: 0.12),
+                          iconColor: const Color(0xFFE8630A),
                           label: 'Riwayat Izin',
                           onTap: () => widget.onNavigateTab(1, subTabIzin: 1),
                         ),
                         _buildQuickMenuItem(
-                          icon: Icons.access_time_rounded,
+                          icon: SolarIconsBoldDuotone.clockCircle,
                           iconBg: const Color(0xFFFCD900).withValues(alpha: 0.25),
-                          iconColor: const Color(0xFF001E6C),
+                          iconColor: const Color(0xFFE8630A),
                           label: 'Riwayat Lembur',
                           onTap: () => widget.onNavigateTab(2, filterStatusRiwayat: 'Lembur'),
                         ),
                         _buildQuickMenuItem(
-                          icon: Icons.event_busy_rounded,
+                          icon: SolarIconsBoldDuotone.calendarMinimalistic,
                           iconBg: const Color(0xFFDC2626).withValues(alpha: 0.12),
                           iconColor: const Color(0xFFDC2626),
                           label: 'Riwayat Alpha',
                           onTap: () => widget.onNavigateTab(2, filterStatusRiwayat: 'Alpha'),
                         ),
                         _buildQuickMenuItem(
-                          icon: Icons.menu_book_rounded,
-                          iconBg: const Color(0xFF035397).withValues(alpha: 0.12),
-                          iconColor: const Color(0xFF035397),
+                          icon: SolarIconsBoldDuotone.bookBookmark,
+                          iconBg: const Color(0xFFE8630A).withValues(alpha: 0.12),
+                          iconColor: const Color(0xFFE8630A),
                           label: 'Aturan Jabatan',
                           onTap: _showAturanJabatanModal,
                         ),

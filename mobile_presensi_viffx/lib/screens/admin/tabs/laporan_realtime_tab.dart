@@ -1028,8 +1028,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.zoom_in,
+                AppIcon.duotone(
+                  SolarIconsBoldDuotone.magnifierZoomIn,
                   size: 13,
                   color: isDark
                       ? const Color(0xFF94A3B8)
@@ -1098,8 +1098,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.broken_image_outlined,
+                          AppIcon.duotone(
+                            SolarIconsBoldDuotone.galleryRemove,
                             size: 26,
                             color: Colors.grey.shade400,
                           ),
@@ -1131,7 +1131,11 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.zoom_in, size: 11, color: Colors.white),
+                        AppIcon.duotone(
+                          SolarIconsBoldDuotone.magnifierZoomIn,
+                          size: 11,
+                          color: Colors.white,
+                        ),
                         SizedBox(width: 3),
                         Text(
                           'Zoom',
@@ -1189,8 +1193,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
-                            Icons.photo_outlined,
+                          const AppIcon.duotone(
+                            SolarIconsBoldDuotone.gallery,
                             size: 16,
                             color: Colors.white,
                           ),
@@ -1208,7 +1212,11 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(dialogCtx),
-                      icon: const Icon(Icons.close, color: Colors.white, size: 22),
+                      icon: const AppIcon.duotone(
+                        SolarIconsBoldDuotone.closeCircle,
+                        color: Colors.white,
+                        size: 22,
+                      ),
                       style: IconButton.styleFrom(
                         backgroundColor: const Color(0xA6000000),
                         side: const BorderSide(color: Colors.white24),
@@ -1255,8 +1263,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                             child: const Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.broken_image,
+                                AppIcon.duotone(
+                                  SolarIconsBoldDuotone.galleryRemove,
                                   color: Colors.white54,
                                   size: 40,
                                 ),
@@ -1287,7 +1295,11 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.zoom_in, size: 14, color: Colors.white70),
+                      AppIcon.duotone(
+                        SolarIconsBoldDuotone.magnifierZoomIn,
+                        size: 14,
+                        color: Colors.white70,
+                      ),
                       SizedBox(width: 6),
                       Text(
                         'Cubit / Zoom untuk memperbesar foto secara detail',
@@ -1681,9 +1693,9 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                             ),
                             child: const Center(
                               child: AppIcon(
-                                'shield-check',
+                                'shieldCheck',
                                 size: 24,
-                                color: Color(0xFF001E6C),
+                                color: Color(0xFFE8630A),
                               ),
                             ),
                           ),
@@ -1760,7 +1772,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                               child: const Center(
                                 child: AppIcon(
                                   'refresh',
-                                  size: 16,
+                                  size: 18,
                                   color: Colors.white,
                                 ),
                               ),
@@ -1784,7 +1796,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                                 ),
                                 child: const Center(
                                   child: AppIcon(
-                                    'log-out',
+                                    'logout2',
                                     size: 16,
                                     color: Colors.white,
                                   ),
@@ -1952,8 +1964,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const AppIcon(
-                                  'clock',
-                                  size: 12,
+                                  'clockCircle',
+                                  size: 13,
                                   color: Color(0xFF001E6C),
                                 ),
                                 const SizedBox(width: 5),
@@ -1985,8 +1997,8 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const AppIcon(
-                                  'users',
-                                  size: 12,
+                                  'usersGroupRounded',
+                                  size: 13,
                                   color: Color(0xFF035397),
                                 ),
                                 const SizedBox(width: 5),
@@ -2151,10 +2163,11 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           ],
                         ),
                         child: const Center(
-                          child: Icon(
-                            Icons.notifications_active_rounded,
+                          child: AppIcon.duotone(
+                            SolarIconsBoldDuotone.bellBing,
                             size: 20,
                             color: Colors.white,
+                            secondaryColor: Color(0xFFFCD900),
                           ),
                         ),
                       ),
@@ -2189,9 +2202,9 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      const Icon(
-                        Icons.chevron_right_rounded,
-                        size: 22,
+                      const AppIcon.duotone(
+                        SolarIconsBoldDuotone.altArrowRight,
+                        size: 20,
                         color: Color(0xFFE8630A),
                       ),
                     ],
@@ -2295,7 +2308,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           title: 'Presensi Hari Ini',
                           subtitle: 'Sudah scan masuk',
                           count: apakahHariKerja ? hadirCount : 0,
-                          iconName: 'check-circle',
+                          iconName: 'userCheck',
                           iconColor: const Color(0xFF047857),
                           iconBg: const Color(0xFFECFDF5),
                           filterKey: 'Hadir',
@@ -2305,7 +2318,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           title: 'Belum Presensi',
                           subtitle: 'Belum check-in',
                           count: apakahHariKerja ? belumCount : 0,
-                          iconName: 'user-x',
+                          iconName: 'userCross',
                           iconColor: const Color(0xFFE11D48),
                           iconBg: const Color(0xFFFFF1F2),
                           filterKey: 'Belum',
@@ -2315,7 +2328,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           title: 'Terlambat',
                           subtitle: 'Lewat jam masuk SOP',
                           count: apakahHariKerja ? terlambatCount : 0,
-                          iconName: 'clock',
+                          iconName: 'alarm',
                           iconColor: const Color(0xFFB45309),
                           iconBg: const Color(0xFFFEF3C7),
                           filterKey: 'Terlambat',
@@ -2325,7 +2338,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           title: 'Pulang Cepat',
                           subtitle: 'Sebelum jam pulang SOP',
                           count: apakahHariKerja ? pulangCepatCount : 0,
-                          iconName: 'log-out',
+                          iconName: 'exit',
                           iconColor: const Color(0xFFE8630A),
                           iconBg: const Color(0xFFFFF5EE),
                           filterKey: 'PulangCepat',
@@ -2335,7 +2348,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                           title: 'Izin / Sakit',
                           subtitle: 'Tidak masuk dengan izin',
                           count: apakahHariKerja ? izinSakitCount : 0,
-                          iconName: 'clipboard-x',
+                          iconName: 'documentText',
                           iconColor: Colors.blue.shade700,
                           iconBg: const Color(0xFFEFF6FF),
                           filterKey: 'IzinSakit',
@@ -2377,7 +2390,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         _buildMiniKpiBadge(
                           label: 'Hadir',
                           count: apakahHariKerja ? hadirCount : 0,
-                          iconName: 'check-circle',
+                          iconName: 'userCheck',
                           iconColor: const Color(0xFF047857),
                           bgColor: const Color(0xFFECFDF5),
                           filterKey: 'Hadir',
@@ -2387,7 +2400,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         _buildMiniKpiBadge(
                           label: 'Belum',
                           count: apakahHariKerja ? belumCount : 0,
-                          iconName: 'user-x',
+                          iconName: 'userCross',
                           iconColor: const Color(0xFFE11D48),
                           bgColor: const Color(0xFFFFF1F2),
                           filterKey: 'Belum',
@@ -2397,7 +2410,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         _buildMiniKpiBadge(
                           label: 'Terlambat',
                           count: apakahHariKerja ? terlambatCount : 0,
-                          iconName: 'clock',
+                          iconName: 'alarm',
                           iconColor: const Color(0xFFB45309),
                           bgColor: const Color(0xFFFEF3C7),
                           filterKey: 'Terlambat',
@@ -2407,7 +2420,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         _buildMiniKpiBadge(
                           label: 'Pulang Cepat',
                           count: apakahHariKerja ? pulangCepatCount : 0,
-                          iconName: 'log-out',
+                          iconName: 'exit',
                           iconColor: const Color(0xFFE8630A),
                           bgColor: const Color(0xFFFFF5EE),
                           filterKey: 'PulangCepat',
@@ -2417,7 +2430,7 @@ class _LaporanRealtimeTabState extends State<LaporanRealtimeTab> {
                         _buildMiniKpiBadge(
                           label: 'Izin/Sakit',
                           count: apakahHariKerja ? izinSakitCount : 0,
-                          iconName: 'clipboard-x',
+                          iconName: 'documentText',
                           iconColor: Colors.blue.shade700,
                           bgColor: const Color(0xFFEFF6FF),
                           filterKey: 'IzinSakit',

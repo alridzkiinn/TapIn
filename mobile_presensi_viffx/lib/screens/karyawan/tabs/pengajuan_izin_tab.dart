@@ -459,7 +459,11 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
           child: const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded, color: Color(0xFFE8630A), size: 18),
+              AppIcon.duotone(
+                SolarIconsBoldDuotone.infoCircle,
+                color: Color(0xFFE8630A),
+                size: 18,
+              ),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -508,7 +512,14 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    prefixIcon: const Icon(Icons.calendar_today_rounded, size: 18, color: Color(0xFF035397)),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: const AppIcon.duotone(
+                        SolarIconsBoldDuotone.calendar,
+                        size: 18,
+                        color: Color(0xFFE8630A),
+                      ),
+                    ),
                   ),
                   items: opsiTanggalIzin.map((o) {
                     final bool alpha = o['label']!.contains('Alpha');
@@ -556,9 +567,9 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.description_outlined,
-                              color: _jenisIzin == 'Izin' ? const Color(0xFF001E6C) : const Color(0xFF64748B),
+                            AppIcon.duotone(
+                              SolarIconsBoldDuotone.documentText,
+                              color: _jenisIzin == 'Izin' ? context.fg(const Color(0xFF001E6C)) : const Color(0xFF64748B),
                               size: 18,
                             ),
                             const SizedBox(width: 8),
@@ -599,8 +610,8 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.healing_rounded,
+                            AppIcon.duotone(
+                              SolarIconsBoldDuotone.health,
                               color: _jenisIzin == 'Sakit' ? const Color(0xFFE8630A) : const Color(0xFF64748B),
                               size: 18,
                             ),
@@ -667,7 +678,11 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.cloud_upload_outlined, color: Color(0xFF035397), size: 22),
+                      const AppIcon.duotone(
+                        SolarIconsBoldDuotone.upload,
+                        color: Color(0xFFE8630A),
+                        size: 22,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -685,7 +700,11 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                         IconButton(
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(),
-                          icon: const Icon(Icons.close_rounded, size: 16, color: Colors.red),
+                          icon: const AppIcon.duotone(
+                            SolarIconsBoldDuotone.closeCircle,
+                            size: 16,
+                            color: Colors.red,
+                          ),
                           onPressed: () => setState(() => _fileSurat = null),
                         ),
                     ],
@@ -712,7 +731,11 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                     : const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.send_rounded, size: 16, color: Color(0xFFFCD900)),
+                          AppIcon.duotone(
+                            SolarIconsBoldDuotone.plain2,
+                            size: 16,
+                            color: Color(0xFFFCD900),
+                          ),
                           SizedBox(width: 8),
                           Text('KIRIM PENGAJUAN IZIN', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                         ],
@@ -833,7 +856,11 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                         alignment: Alignment.centerRight,
                         child: TextButton.icon(
                           onPressed: () => _showEditPengajuanDialog(item),
-                          icon: const Icon(Icons.edit_outlined, size: 14, color: Color(0xFF035397)),
+                          icon: const AppIcon.duotone(
+                            SolarIconsBoldDuotone.pen2,
+                            size: 14,
+                            color: Color(0xFFE8630A),
+                          ),
                           label: const Text('Edit / Ajukan Ulang', style: TextStyle(fontSize: 11, color: Color(0xFF035397), fontWeight: FontWeight.bold)),
                         ),
                       ),
@@ -967,10 +994,10 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
-                                  Icons.post_add_rounded,
+                                AppIcon.duotone(
+                                  SolarIconsBoldDuotone.documentAdd,
                                   size: 16,
-                                  color: _subTabIzin == 0 ? Colors.white : const Color(0xFF64748B),
+                                  color: _subTabIzin == 0 ? const Color(0xFFFCD900) : const Color(0xFF64748B),
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
@@ -998,10 +1025,10 @@ class PengajuanIzinTabState extends State<PengajuanIzinTab> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
-                                  Icons.checklist_rounded,
+                                AppIcon.duotone(
+                                  SolarIconsBoldDuotone.clipboardCheck,
                                   size: 16,
-                                  color: _subTabIzin == 1 ? Colors.white : const Color(0xFF64748B),
+                                  color: _subTabIzin == 1 ? const Color(0xFFFCD900) : const Color(0xFF64748B),
                                 ),
                                 const SizedBox(width: 6),
                                 Text(

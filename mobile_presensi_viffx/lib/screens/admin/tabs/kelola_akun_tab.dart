@@ -1078,12 +1078,12 @@ class KelolaAkunTabState extends State<KelolaAkunTab> {
                                     ),
                                   ),
                                   const SizedBox(width: 4),
-                                  Icon(
+                                  AppIcon.duotone(
                                     _filterLanjutanTerbuka
-                                        ? Icons.keyboard_arrow_up
-                                        : Icons.keyboard_arrow_down,
+                                        ? SolarIconsBoldDuotone.altArrowUp
+                                        : SolarIconsBoldDuotone.altArrowDown,
                                     size: 16,
-                                    color: const Color(0xFF035397),
+                                    color: const Color(0xFFE8630A),
                                   ),
                                 ],
                               ),

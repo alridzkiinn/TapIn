@@ -241,7 +241,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
               ? AppBar(
                   title: Row(
                     children: [
-                      const AppIcon('shield-user', size: 24),
+                      const AppIcon(
+                        'shieldCheck',
+                        size: 24,
+                        color: Color(0xFFE8630A),
+                      ),
                       const SizedBox(width: 10),
                       Flexible(
                         child: Text(
@@ -326,18 +330,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
                       ),
                       destinations: [
                         const NavigationRailDestination(
-                          icon: AppIcon('chart-bar'),
-                          selectedIcon: AppIcon('chart-bar'),
+                          icon: AppIcon('chartSquare'),
+                          selectedIcon: AppIcon('chartSquare'),
                           label: Text('Laporan Real-Time'),
                         ),
                         const NavigationRailDestination(
-                          icon: AppIcon('user-cog'),
-                          selectedIcon: AppIcon('user-cog'),
+                          icon: AppIcon('usersGroupTwoRounded'),
+                          selectedIcon: AppIcon('usersGroupTwoRounded'),
                           label: Text('Kelola Akun Karyawan'),
                         ),
                         const NavigationRailDestination(
-                          icon: AppIcon('clock'),
-                          selectedIcon: AppIcon('clock'),
+                          icon: AppIcon('calendarMark'),
+                          selectedIcon: AppIcon('calendarMark'),
                           label: Text('Master Jadwal Kantor'),
                         ),
                         NavigationRailDestination(
@@ -348,8 +352,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           label: const Text('Approval Izin & Sakit'),
                         ),
                         const NavigationRailDestination(
-                          icon: AppIcon('file-pen'),
-                          selectedIcon: AppIcon('file-pen'),
+                          icon: AppIcon('folderWithFiles'),
+                          selectedIcon: AppIcon('folderWithFiles'),
                           label: Text('Rekap & Ekspor Data'),
                         ),
                       ],
@@ -474,7 +478,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        const AppIcon('stamp'),
+        const AppIcon('verifiedCheck'),
         if (count > 0)
           Positioned(
             top: -4,
@@ -527,16 +531,16 @@ class _AdminDashboardState extends State<AdminDashboard> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildAdminNavItem(0, 'chart-bar', 'Laporan'),
-              _buildAdminNavItem(1, 'user-cog', 'Kelola Akun'),
-              _buildAdminNavItem(2, 'clock', 'Jadwal Kantor'),
+              _buildAdminNavItem(0, 'chartSquare', 'Laporan'),
+              _buildAdminNavItem(1, 'usersGroupTwoRounded', 'Kelola Akun'),
+              _buildAdminNavItem(2, 'calendarMark', 'Jadwal Kantor'),
               _buildAdminNavItem(
                 3,
-                'stamp',
+                'verifiedCheck',
                 'Approval',
                 badgeCount: pendingCount,
               ),
-              _buildAdminNavItem(4, 'file-pen', 'Rekap'),
+              _buildAdminNavItem(4, 'folderWithFiles', 'Rekap'),
             ],
           ),
         ),
@@ -551,7 +555,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
     int badgeCount = 0,
   }) {
     final isActive = _selectedIndex == index;
-    final color = isActive ? const Color(0xFFE8630A) : const Color(0xFF94A3B8);
+    final color = isActive
+        ? const Color(0xFFE8630A)
+        : const Color(0xFFE8630A).withValues(alpha: 0.45);
 
     return Expanded(
       child: InkWell(

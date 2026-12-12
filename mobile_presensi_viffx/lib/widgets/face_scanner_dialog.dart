@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:screen_brightness/screen_brightness.dart';
+import 'app_icon.dart';
 
 class FaceScannerDialog extends StatefulWidget {
   final String title;
@@ -333,10 +334,12 @@ class _FaceScannerDialogState extends State<FaceScannerDialog>
                             color: Colors.white.withValues(alpha: 0.15),
                           ),
                         ),
-                        child: const Icon(
-                          Icons.arrow_back_rounded,
-                          color: Colors.white,
-                          size: 20,
+                        child: const Center(
+                          child: AppIcon.duotone(
+                            SolarIconsBoldDuotone.altArrowLeft,
+                            color: Colors.white,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -366,14 +369,16 @@ class _FaceScannerDialogState extends State<FaceScannerDialog>
                             width: _flashOn ? 1.5 : 1.0,
                           ),
                         ),
-                        child: Icon(
-                          _flashOn
-                              ? Icons.flash_on_rounded
-                              : Icons.flash_off_rounded,
-                          color: _flashOn
-                              ? const Color(0xFFFCD900)
-                              : Colors.white,
-                          size: 20,
+                        child: Center(
+                          child: AppIcon.duotone(
+                            _flashOn
+                                ? SolarIconsBoldDuotone.flashlightOn
+                                : SolarIconsBoldDuotone.flashlight,
+                            color: _flashOn
+                                ? const Color(0xFFFCD900)
+                                : Colors.white,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -413,8 +418,8 @@ class _FaceScannerDialogState extends State<FaceScannerDialog>
                             ),
                           )
                         else
-                          const Icon(
-                            Icons.location_on_rounded,
+                          const AppIcon.duotone(
+                            SolarIconsBoldDuotone.mapPoint,
                             color: Color(0xFFFCD900),
                             size: 13,
                           ),
@@ -499,8 +504,8 @@ class _FaceScannerDialogState extends State<FaceScannerDialog>
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(
-                                    Icons.error_outline_rounded,
+                                  const AppIcon.duotone(
+                                    SolarIconsBoldDuotone.dangerCircle,
                                     color: Color(0xFFEF4444),
                                     size: 36,
                                   ),
@@ -664,8 +669,10 @@ class _FaceScannerDialogState extends State<FaceScannerDialog>
                         onPressed: (_isCameraInitialized && !_isCapturing)
                             ? _ambilDanVerifikasiWajah
                             : null,
-                        icon: const Icon(
-                          Icons.face_retouching_natural_rounded,
+                        icon: const AppIcon.duotone(
+                          SolarIconsBoldDuotone.faceScanSquare,
+                          color: Colors.white,
+                          secondaryColor: Color(0xFFFCD900),
                           size: 20,
                         ),
                         label: Text(

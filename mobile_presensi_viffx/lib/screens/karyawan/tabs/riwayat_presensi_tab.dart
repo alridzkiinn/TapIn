@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/app_icon.dart';
 import '../karyawan_helpers.dart';
 
 class RiwayatPresensiTab extends StatefulWidget {
@@ -326,7 +327,11 @@ class RiwayatPresensiTabState extends State<RiwayatPresensiTab> {
                                     Expanded(
                                       child: Row(
                                         children: [
-                                          const Icon(Icons.login_rounded, size: 16, color: Color(0xFF035397)),
+                                          AppIcon.duotone(
+                                            SolarIconsBoldDuotone.login2,
+                                            size: 16,
+                                            color: context.fg(const Color(0xFF035397)),
+                                          ),
                                           const SizedBox(width: 6),
                                           Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,7 +349,11 @@ class RiwayatPresensiTabState extends State<RiwayatPresensiTab> {
                                     Expanded(
                                       child: Row(
                                         children: [
-                                          const Icon(Icons.logout_rounded, size: 16, color: Color(0xFFE8630A)),
+                                          const AppIcon.duotone(
+                                            SolarIconsBoldDuotone.logout2,
+                                            size: 16,
+                                            color: Color(0xFFE8630A),
+                                          ),
                                           const SizedBox(width: 6),
                                           Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,

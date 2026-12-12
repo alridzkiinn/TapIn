@@ -1423,10 +1423,10 @@ class _JadwalKantorTabState extends State<JadwalKantorTab> {
                                           width: 50,
                                           height: 50,
                                           alignment: Alignment.topCenter,
-                                          child: const Icon(
-                                            Icons.location_on,
+                                          child: const AppIcon.duotone(
+                                            SolarIconsBoldDuotone.mapPoint,
                                             color: Color(0xFFE8630A),
-                                            size: 44,
+                                            size: 40,
                                           ),
                                         ),
                                       ],
@@ -1519,10 +1519,10 @@ class _JadwalKantorTabState extends State<JadwalKantorTab> {
                                             ],
                                           ),
                                           child: const Center(
-                                            child: Icon(
-                                              Icons.add,
+                                            child: AppIcon.duotone(
+                                              SolarIconsBoldDuotone.addCircle,
                                               size: 18,
-                                              color: Color(0xFF001E6C),
+                                              color: Color(0xFFE8630A),
                                             ),
                                           ),
                                         ),
@@ -1556,10 +1556,10 @@ class _JadwalKantorTabState extends State<JadwalKantorTab> {
                                             ],
                                           ),
                                           child: const Center(
-                                            child: Icon(
-                                              Icons.remove,
+                                            child: AppIcon.duotone(
+                                              SolarIconsBoldDuotone.minusCircle,
                                               size: 18,
-                                              color: Color(0xFF001E6C),
+                                              color: Color(0xFFE8630A),
                                             ),
                                           ),
                                         ),
@@ -1589,10 +1589,10 @@ class _JadwalKantorTabState extends State<JadwalKantorTab> {
                             children: [
                               Row(
                                 children: [
-                                  const Icon(
-                                    Icons.navigation,
-                                    size: 14,
-                                    color: Color(0xFF035397),
+                                  const AppIcon.duotone(
+                                    SolarIconsBoldDuotone.gps,
+                                    size: 15,
+                                    color: Color(0xFFE8630A),
                                   ),
                                   const SizedBox(width: 6),
                                   Expanded(

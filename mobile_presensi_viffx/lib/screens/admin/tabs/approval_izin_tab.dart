@@ -246,7 +246,11 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
               Navigator.pop(ctx);
               _verifikasiIzin(idApproval, 'Ditolak');
             },
-            icon: const Icon(Icons.close, size: 16),
+            icon: const AppIcon.duotone(
+              SolarIconsBoldDuotone.closeCircle,
+              color: Colors.white,
+              size: 16,
+            ),
             label: const Text(
               'Tolak',
               style: TextStyle(fontWeight: FontWeight.bold),
@@ -264,7 +268,11 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
               Navigator.pop(ctx);
               _verifikasiIzin(idApproval, 'Disetujui');
             },
-            icon: const Icon(Icons.check, size: 16),
+            icon: const AppIcon.duotone(
+              SolarIconsBoldDuotone.checkCircle,
+              color: Colors.white,
+              size: 16,
+            ),
             label: const Text(
               'Setujui',
               style: TextStyle(fontWeight: FontWeight.bold),
@@ -839,10 +847,12 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                               child: DropdownButton<String>(
                                 isExpanded: true,
                                 value: tahunDipilih ?? 'Semua',
-                                icon: const Icon(
-                                  Icons.keyboard_arrow_down,
+                                icon: AppIcon.duotone(
+                                  SolarIconsBoldDuotone.altArrowDown,
                                   size: 18,
-                                  color: Color(0xFF001E6C),
+                                  color: context.isDark
+                                      ? Colors.white
+                                      : const Color(0xFFE8630A),
                                 ),
                                 style: TextStyle(
                                   fontSize: 12,
@@ -915,10 +925,12 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                               child: DropdownButton<int>(
                                 isExpanded: true,
                                 value: _izinBulan,
-                                icon: const Icon(
-                                  Icons.keyboard_arrow_down,
+                                icon: AppIcon.duotone(
+                                  SolarIconsBoldDuotone.altArrowDown,
                                   size: 18,
-                                  color: Color(0xFF001E6C),
+                                  color: context.isDark
+                                      ? Colors.white
+                                      : const Color(0xFFE8630A),
                                 ),
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1289,8 +1301,8 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                   AnimatedRotation(
                     turns: terbuka ? 0.5 : 0.0,
                     duration: const Duration(milliseconds: 200),
-                    child: const Icon(
-                      Icons.keyboard_arrow_down,
+                    child: const AppIcon.duotone(
+                      SolarIconsBoldDuotone.altArrowDown,
                       size: 20,
                       color: Color(0xFF64748B),
                     ),
@@ -1623,7 +1635,11 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: const [
-                          Icon(Icons.close, size: 16, color: Color(0xFFB91C1C)),
+                          AppIcon.duotone(
+                            SolarIconsBoldDuotone.closeCircle,
+                            size: 16,
+                            color: Color(0xFFB91C1C),
+                          ),
                           SizedBox(width: 6),
                           Text(
                             'Tolak',
@@ -1652,7 +1668,11 @@ class _ApprovalIzinTabState extends State<ApprovalIzinTab> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: const [
-                          Icon(Icons.check, size: 16, color: Colors.white),
+                          AppIcon.duotone(
+                            SolarIconsBoldDuotone.checkCircle,
+                            size: 16,
+                            color: Colors.white,
+                          ),
                           SizedBox(width: 6),
                           Text(
                             'Setujui',

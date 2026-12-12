@@ -2413,10 +2413,10 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                 AnimatedRotation(
                                   turns: _filterRekapTerbuka ? 0.5 : 0.0,
                                   duration: const Duration(milliseconds: 200),
-                                  child: const Icon(
-                                    Icons.keyboard_arrow_down_rounded,
+                                  child: const AppIcon.duotone(
+                                    SolarIconsBoldDuotone.altArrowDown,
                                     size: 18,
-                                    color: Color(0xFF035397),
+                                    color: Color(0xFFE8630A),
                                   ),
                                 ),
                               ],
@@ -2445,10 +2445,10 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                     key: ValueKey('rk_bulan_$_rekapBulan'),
                                     initialValue: _rekapBulan,
                                     isDense: true,
-                                    icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
+                                    icon: const AppIcon.duotone(
+                                      SolarIconsBoldDuotone.altArrowDown,
                                       size: 18,
-                                      color: Color(0xFF001E6C),
+                                      color: Color(0xFFE8630A),
                                     ),
                                     style: const TextStyle(
                                       fontSize: 12,
@@ -2515,10 +2515,10 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                     key: ValueKey('rk_tahun_$_rekapTahun'),
                                     initialValue: _rekapTahun,
                                     isDense: true,
-                                    icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
+                                    icon: const AppIcon.duotone(
+                                      SolarIconsBoldDuotone.altArrowDown,
                                       size: 18,
-                                      color: Color(0xFF001E6C),
+                                      color: Color(0xFFE8630A),
                                     ),
                                     style: const TextStyle(
                                       fontSize: 12,
@@ -2681,10 +2681,10 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                     ),
                                     initialValue: _filterRekapJabatan,
                                     isDense: true,
-                                    icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
+                                    icon: const AppIcon.duotone(
+                                      SolarIconsBoldDuotone.altArrowDown,
                                       size: 18,
-                                      color: Color(0xFF001E6C),
+                                      color: Color(0xFFE8630A),
                                     ),
                                     style: const TextStyle(
                                       fontSize: 12,
@@ -2754,10 +2754,10 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                     key: ValueKey('rk_st_$_filterRekapStatus'),
                                     initialValue: _filterRekapStatus,
                                     isDense: true,
-                                    icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
+                                    icon: const AppIcon.duotone(
+                                      SolarIconsBoldDuotone.altArrowDown,
                                       size: 18,
-                                      color: Color(0xFF001E6C),
+                                      color: Color(0xFFE8630A),
                                     ),
                                     style: const TextStyle(
                                       fontSize: 12,
@@ -3213,8 +3213,8 @@ class _RekapEksporTabState extends State<RekapEksporTab> {
                                           duration: const Duration(
                                             milliseconds: 200,
                                           ),
-                                          child: const Icon(
-                                            Icons.keyboard_arrow_down_rounded,
+                                          child: const AppIcon.duotone(
+                                            SolarIconsBoldDuotone.altArrowDown,
                                             size: 20,
                                             color: Color(0xFF64748B),
                                           ),

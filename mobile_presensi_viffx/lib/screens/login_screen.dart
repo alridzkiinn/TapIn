@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_icon.dart';
 import 'karyawan/karyawan_dashboard.dart';
 import 'admin/admin_dashboard.dart';
 
@@ -146,7 +147,11 @@ class _LoginScreenState extends State<LoginScreen> {
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.error_outline_rounded, color: Colors.white, size: 20),
+            const AppIcon.duotone(
+              SolarIconsBoldDuotone.dangerCircle,
+              color: Colors.white,
+              size: 20,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -180,6 +185,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final textColor = isDark ? Colors.white : navyPrimary;
     const slateSub = Color(0xFF64748B);
     const slatePlaceholder = Color(0xFF94A3B8);
+    const iconAccent = emberOrange;
+    final subTextColor = isDark ? const Color(0xFF94A3B8) : slateSub;
 
     return Scaffold(
       backgroundColor: canvasBg,
@@ -423,10 +430,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               filled: true,
                               fillColor: inputBg,
                               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                              prefixIcon: const Icon(
-                                Icons.mail_outline_rounded,
-                                color: oceanBlue,
-                                size: 19,
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: AppIcon.duotone(
+                                  SolarIconsBoldDuotone.letter,
+                                  color: iconAccent,
+                                  size: 19,
+                                ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(14),
@@ -447,7 +457,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 14),
+                                const AppIcon.duotone(
+                                  SolarIconsBoldDuotone.dangerCircle,
+                                  color: Color(0xFFDC2626),
+                                  size: 14,
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   _emailError!,
@@ -497,18 +511,21 @@ class _LoginScreenState extends State<LoginScreen> {
                               filled: true,
                               fillColor: inputBg,
                               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                              prefixIcon: const Icon(
-                                Icons.lock_outline_rounded,
-                                color: oceanBlue,
-                                size: 19,
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: AppIcon.duotone(
+                                  SolarIconsBoldDuotone.lock,
+                                  color: iconAccent,
+                                  size: 19,
+                                ),
                               ),
                               suffixIcon: IconButton(
                                 tooltip: _sembunyikanPassword ? 'Tampilkan password' : 'Sembunyikan password',
-                                icon: Icon(
+                                icon: AppIcon.duotone(
                                   _sembunyikanPassword
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                  color: slateSub,
+                                      ? SolarIconsBoldDuotone.eye
+                                      : SolarIconsBoldDuotone.eyeClosed,
+                                  color: subTextColor,
                                   size: 19,
                                 ),
                                 onPressed: () {
@@ -534,7 +551,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 14),
+                                const AppIcon.duotone(
+                                  SolarIconsBoldDuotone.dangerCircle,
+                                  color: Color(0xFFDC2626),
+                                  size: 14,
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   _passwordError!,
@@ -561,7 +582,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   height: 22,
                                   child: Checkbox(
                                     value: _ingatPerangkat,
-                                    activeColor: navyPrimary,
+                                    activeColor: isDark ? const Color(0xFF2563EB) : navyPrimary,
+                                    checkColor: Colors.white,
+                                    side: BorderSide(color: subTextColor),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
                                     onChanged: (val) {
                                       setState(() => _ingatPerangkat = val ?? false);
@@ -569,10 +592,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 const SizedBox(width: 8),
-                                const Text(
+                                Text(
                                   'Ingat perangkat ini',
                                   style: TextStyle(
-                                    color: slateSub,
+                                    color: subTextColor,
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -617,8 +640,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                   : const Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(
-                                          Icons.login_rounded,
+                                        AppIcon.duotone(
+                                          SolarIconsBoldDuotone.login2,
                                           color: sunYellow,
                                           size: 19,
                                         ),

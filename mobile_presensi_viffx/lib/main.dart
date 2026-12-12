@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'screens/intro_screen.dart';
 import 'screens/login_screen.dart';
+import 'services/reminder_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppTheme.load();
+  try {
+    await ReminderService.instance.initialize();
+  } catch (_) {}
   runApp(const PresensiViffxApp());
 }
 

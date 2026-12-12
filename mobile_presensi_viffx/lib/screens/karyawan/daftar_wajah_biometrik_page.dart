@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:screen_brightness/screen_brightness.dart';
 import '../../services/api_service.dart';
+import '../../widgets/app_icon.dart';
 
 class DaftarWajahBiometrikPage extends StatefulWidget {
   final Map<String, dynamic> karyawanData;
@@ -212,7 +213,11 @@ class _DaftarWajahBiometrikPageState extends State<DaftarWajahBiometrikPage>
                     color: Color(0xFFFEF3C7),
                   ),
                   child: const Center(
-                    child: Icon(Icons.check_rounded, color: Color(0xFF001E6C), size: 34),
+                    child: AppIcon.duotone(
+                      SolarIconsBoldDuotone.checkCircle,
+                      color: Color(0xFF001E6C),
+                      size: 32,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -369,7 +374,13 @@ class _DaftarWajahBiometrikPageState extends State<DaftarWajahBiometrikPage>
                           color: const Color(0xFF035397).withValues(alpha: 0.65),
                           border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
                         ),
-                        child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 20),
+                        child: const Center(
+                          child: AppIcon.duotone(
+                            SolarIconsBoldDuotone.altArrowLeft,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
                       ),
                     ),
                     const Text(
@@ -391,10 +402,14 @@ class _DaftarWajahBiometrikPageState extends State<DaftarWajahBiometrikPage>
                           color: const Color(0xFF035397).withValues(alpha: 0.65),
                           border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
                         ),
-                        child: Icon(
-                          _flashOn ? Icons.flash_on_rounded : Icons.flash_off_rounded,
-                          color: _flashOn ? const Color(0xFFFCD900) : Colors.white,
-                          size: 20,
+                        child: Center(
+                          child: AppIcon.duotone(
+                            _flashOn
+                                ? SolarIconsBoldDuotone.flashlightOn
+                                : SolarIconsBoldDuotone.flashlight,
+                            color: _flashOn ? const Color(0xFFFCD900) : Colors.white,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -454,7 +469,11 @@ class _DaftarWajahBiometrikPageState extends State<DaftarWajahBiometrikPage>
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.error_outline_rounded, color: Color(0xFFEF4444), size: 36),
+                                  const AppIcon.duotone(
+                                    SolarIconsBoldDuotone.dangerCircle,
+                                    color: Color(0xFFEF4444),
+                                    size: 36,
+                                  ),
                                   const SizedBox(height: 8),
                                   Text(
                                     _errorMsg!,
@@ -588,7 +607,12 @@ class _DaftarWajahBiometrikPageState extends State<DaftarWajahBiometrikPage>
                         onPressed: (_isCameraInitialized && !_isCapturing && !_isSuccess)
                             ? _ambilDanDaftarkanBiometrik
                             : null,
-                        icon: const Icon(Icons.face_retouching_natural_rounded, size: 20),
+                        icon: const AppIcon.duotone(
+                          SolarIconsBoldDuotone.faceScanSquare,
+                          color: Colors.white,
+                          secondaryColor: Color(0xFFFCD900),
+                          size: 20,
+                        ),
                         label: Text(
                           _isCapturing ? 'Merekam Biometrik...' : 'Rekam Wajah Biometrik',
                           style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
